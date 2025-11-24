@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<style>
+body{font-family:Arial;padding:40px;background:#f5f5f5;}
+table{width:100%;border-collapse:collapse;margin-top:30px;}
+th, td{border:1px solid #999;padding:10px;text-align:left;background:white;}
+h1{margin-bottom:20px;}
+.clear-btn{padding:10px 20px;background:red;color:white;border:none;cursor:pointer;border-radius:6px;}
+</style>
+</head>
+<body>
+<h1>Admin Panel — Bookings</h1>
+<button class="clear-btn" onclick="clearOrders()">Clear All</button>
+<table>
+<thead><tr><th>Name</th><th>Phone</th><th>Date</th><th>Time</th></tr></thead>
+<tbody id="orderTable"></tbody>
+</table>
+<script>
+function loadOrders(){
+    let orders=JSON.parse(localStorage.getItem("orders")||"[]");
+    let tbody=document.getElementById("orderTable");
+    tbody.innerHTML="";
+    orders.forEach(o=>{
+        tbody.innerHTML+=`<tr><td>${o.name}</td><td>${o.phone}</td><td>${o.date}</td><td>${o.time}</td></tr>`;
+    });
+}
+function clearOrders(){
+    localStorage.removeItem("orders");
+    loadOrders();
+}
+loadOrders();
+</script>
+</body>
+</html>
